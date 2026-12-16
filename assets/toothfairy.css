@@ -229,7 +229,9 @@ html.tf-menu-open { overflow: hidden; }
 .tf-hero-c .tf-platform { order: 4; }
 .tf-btn--web { gap: 10px; }
 .tf-btn--web svg { flex: none; }
-.tf-cta .tf-btn--web { margin-top: 16px; }
+.tf-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.tf-cta__actions .tf-btn--web { height: 60px; padding: 0 28px; box-sizing: border-box; }
+@media (max-width: 600px) { .tf-cta__actions { flex-direction: column; } .tf-cta .tf-cta__actions .tf-btn--web { height: 56px; width: auto; padding: 0 24px; } }
 .tf-weblink { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--tf-pink-text); }
 .tf-weblink svg { flex: none; }
 .tf-platform { display: block; max-width: 520px; margin: 16px auto 0; font-size: 13px; line-height: 1.5; color: var(--tf-muted); text-align: center; }
