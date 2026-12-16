@@ -3,7 +3,7 @@
   screen, while the menu or cookie banner is open, and after the visitor closes it (for that visit).
   Theme settings → Toothfairy → Mobile download bar.
 {%- endcomment -%}
-<div class="tf-appbar" data-tf-appbar aria-hidden="true">
+<div class="tf-appbar" data-tf-appbar{% if settings.web_app_url != blank %} data-tf-web-url="{{ settings.web_app_url | escape }}"{% endif %} aria-hidden="true">
   <img class="tf-appbar__icon" src="{{ 'apple-touch-icon.png' | asset_url }}" alt="" width="40" height="40" loading="lazy">
   <div class="tf-appbar__text">
     <strong>{{ settings.mobile_bar_title | default: 'Toothfairy AI' }}</strong>

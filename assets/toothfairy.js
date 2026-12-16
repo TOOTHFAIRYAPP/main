@@ -453,6 +453,13 @@
     var KEY = 'tf-appbar-closed', closed = false, badgesOnScreen = 0, raf = 0;
     try { closed = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
     if (closed) return;
+    var web = bar.dataset.tfWebUrl;
+    if (web && /Android/i.test(navigator.userAgent)) {
+      var get = bar.querySelector('.tf-appbar__get'), sub = bar.querySelector('.tf-appbar__text span');
+      if (get) { get.href = web; get.target = '_blank'; get.rel = 'noopener'; get.setAttribute('data-tf-web', ''); get.textContent = 'Open'; }
+      if (sub) sub.textContent = 'Web version · any phone';
+      initWebLinks(bar);
+    }
     var focusables = bar.querySelectorAll('a, button');
     var update = function () {
       raf = 0;
@@ -480,7 +487,20 @@
     update();
   }
 
-  function init(root) { initSliders(root); initForms(root); initReveal(root); initTilt(root); initQr(root); initTickers(root); initSliderDots(root); initVideos(root); initPlanFocus(root); initAppLinks(root); updateHeader(); }
+  // Web version links: label each with where it sits (utm_campaign = page-place) and report clicks.
+  function initWebLinks(root) {
+    var page = document.body.dataset.tfPage || 'page';
+    root.querySelectorAll('a[data-tf-web]').forEach(function (a) {
+      if (a.dataset.tfWebReady) return; a.dataset.tfWebReady = '1';
+      var place = appLinkPlace(a), campaign = (page + '-' + place).toLowerCase().replace(/[^a-z0-9-]+/g, '-').slice(0, 40);
+      try { var u = new URL(a.href); u.searchParams.set('utm_source', 'tooth-fairy.app'); u.searchParams.set('utm_medium', 'website'); u.searchParams.set('utm_campaign', campaign); a.href = u.toString(); } catch (e) {}
+      a.addEventListener('click', function () {
+        try { if (window.Shopify && Shopify.analytics && Shopify.analytics.publish) Shopify.analytics.publish('web_app_click', { page: page, placement: place, campaign: campaign }); } catch (e) {}
+      });
+    });
+  }
+
+  function init(root) { initSliders(root); initForms(root); initReveal(root); initTilt(root); initQr(root); initTickers(root); initSliderDots(root); initVideos(root); initPlanFocus(root); initAppLinks(root); initWebLinks(root); updateHeader(); }
   init(document);
   initAppBar();
   // Re-run when a section is added or changed in the theme editor.

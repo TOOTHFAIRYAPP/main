@@ -1,0 +1,11 @@
+{%- comment -%}
+  Button to the web version of the app (Theme settings → Toothfairy → Web version).
+  Params: style ('button' default | 'link')
+{%- endcomment -%}
+{%- if settings.web_app_url != blank -%}
+  {%- if style == 'link' -%}
+<a class="tf-weblink" href="{{ settings.web_app_url }}" target="_blank" rel="noopener" data-tf-web><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>{{ settings.web_app_label | default: 'Try it in your browser' }}</span></a>
+  {%- else -%}
+<a class="tf-btn tf-btn--ghost tf-btn--web" href="{{ settings.web_app_url }}" target="_blank" rel="noopener" data-tf-web><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>{{ settings.web_app_label | default: 'Try it in your browser' }}</span></a>
+  {%- endif -%}
+{%- endif -%}

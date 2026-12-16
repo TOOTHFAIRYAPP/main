@@ -33,8 +33,25 @@
         "type": "text",
         "id": "platform_note",
         "label": "Platform note",
-        "default": "Only available for iPhone, for now.",
+        "default": "The app is for iPhone. On Android or a computer? Use the web version.",
         "info": "Small line under the App Store buttons. Leave empty to hide."
+      },
+      {
+        "type": "header",
+        "content": "Web version"
+      },
+      {
+        "type": "text",
+        "id": "web_app_url",
+        "label": "Web version link",
+        "default": "https://sim.toothfairy.app/",
+        "info": "Shown as a button next to the App Store badge. Leave empty to hide."
+      },
+      {
+        "type": "text",
+        "id": "web_app_label",
+        "label": "Web version button",
+        "default": "Try it in your browser"
       },
       {
         "type": "checkbox",

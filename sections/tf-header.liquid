@@ -25,7 +25,7 @@
         </nav>
         <div class="tf-menu__foot" style="--i: {{ section.blocks.size | plus: 1 }}">
           {%- if section.settings.cta_link == blank and settings.appstore_badge -%}
-            {% render 'tf-appstore-badge', size: 'm' %}<span class="tf-menu__note">Free on iPhone</span>
+            {% render 'tf-appstore-badge', size: 'm' %}<span class="tf-menu__note">Free on iPhone</span>{% render 'tf-web-button', style: 'link' %}
           {%- elsif section.settings.cta_label != blank -%}
             <a class="tf-btn tf-btn--primary tf-menu__cta" href="{{ section.settings.cta_link | default: settings.app_store_url }}"><span>{{ section.settings.cta_label }}</span><span class="tf-dot" aria-hidden="true"></span></a>
           {%- endif -%}
