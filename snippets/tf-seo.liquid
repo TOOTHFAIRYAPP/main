@@ -72,7 +72,7 @@
   "applicationCategory": "HealthApplication",
   "image": {{ share_image | json }},
   {%- if settings.app_store_url != blank %}"downloadUrl": {{ settings.app_store_url | json }},{% endif %}
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "offers": { "@type": "Offer", "price": "4.99", "priceCurrency": "EUR", "description": "10 credits (in-app purchase)" },
   {%- if settings.app_rating_value != blank and settings.app_rating_count != blank %}
   "aggregateRating": { "@type": "AggregateRating", "ratingValue": {{ settings.app_rating_value | replace: ',', '.' | json }}, "ratingCount": {{ settings.app_rating_count | json }}, "bestRating": "5" },
   {%- endif %}
