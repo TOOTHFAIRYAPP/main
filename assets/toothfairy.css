@@ -287,6 +287,8 @@ html.tf-menu-open { overflow: hidden; }
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(125deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, 0) 32%);
 }
+/* The demo video has the real iPhone status bar and Dynamic Island: hide the drawn one so there is no double island. */
+.tf-device .tf-screen:has(video) .tf-device__island { display: none; }
 .tf-device__island {
   position: absolute; z-index: 1; top: calc(10 * var(--u)); left: 50%; transform: translateX(-50%);
   width: 32%; height: calc(26 * var(--u)); border-radius: 999px; background: #000;
@@ -810,7 +812,7 @@ html.tf-menu-open { overflow: hidden; }
   .tf-flow__visual { aspect-ratio: auto; display: flex; justify-content: center; padding: 32px 0; }
   .tf-flow__visual--photo { aspect-ratio: 4 / 5; display: block; padding: 0; }
   .tf-flow__phone { width: min(68%, 300px); height: auto; padding: 8px; border-radius: 42px; box-shadow: 0 24px 48px rgba(26, 21, 23, .16); }
-  .tf-flow__phone .tf-screen { height: auto; aspect-ratio: 590 / 1278; border-radius: 34px; }
+  .tf-flow__phone .tf-screen { height: auto; aspect-ratio: 640 / 1384; border-radius: 34px; }
 }
 
 /* Documents (privacy policy, terms) ---------------------------------------- */

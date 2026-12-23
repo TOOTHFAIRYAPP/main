@@ -24,7 +24,9 @@
       <div class="tf-hero-c__floor"></div>
       <div class="tf-hero-c__slot tf-hero-c__slot--l"><div class="tf-device tf-device--side"><div class="tf-screen">{% render 'tf-screen', image: section.settings.left_image, fallback: section.settings.left_screen, sizes: '280px', loading: 'eager' %}<span class="tf-device__island"></span></div></div></div>
       <div class="tf-hero-c__slot tf-hero-c__slot--c"><div class="tf-device tf-device--center"><div class="tf-screen">
-        {%- if s.center_video != blank -%}
+        {%- if s.center_demo -%}
+          <video src="{{ 'toothfairy-ai-preview.mp4' | asset_url }}" poster="{{ 'toothfairy-ai-preview-poster.jpg' | asset_url }}" width="640" height="1384" muted loop playsinline autoplay preload="auto" aria-label="Toothfairy AI app demo: selfie, style, AI result and smile video"></video>
+        {%- elsif s.center_video != blank -%}
           {{ s.center_video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'auto', image_size: '640x' }}
         {%- elsif s.center_video_url != blank -%}
           <video src="{{ s.center_video_url }}" autoplay muted loop playsinline></video>
@@ -194,6 +196,13 @@
       "type": "url",
       "id": "center_video_url",
       "label": "Middle phone — or video URL (MP4)"
+    },
+    {
+      "type": "checkbox",
+      "id": "center_demo",
+      "label": "Phone — bundled app demo video",
+      "default": true,
+      "info": "Plays the edited Toothfairy AI demo (selfie, style, result, smile video, end card). Turn off to use the video or screen above."
     },
     {
       "type": "image_picker",

@@ -30,7 +30,9 @@
   </div>
   {%- else -%}
   <div class="tf-flow__visual"><div class="tf-flow__phone"><div class="tf-screen">
-    {%- if s.phone_video != blank -%}
+    {%- if s.phone_demo -%}
+      <video src="{{ 'toothfairy-ai-preview.mp4' | asset_url }}" poster="{{ 'toothfairy-ai-preview-poster.jpg' | asset_url }}" width="640" height="1384" muted loop playsinline preload="none" aria-label="Toothfairy AI app demo: selfie, style, AI result and smile video"></video>
+    {%- elsif s.phone_video != blank -%}
       {{ s.phone_video | video_tag: autoplay: false, loop: true, muted: true, playsinline: true, controls: false, preload: 'none', image_size: '640x' }}
     {%- elsif s.phone_video_url != blank -%}
       <video src="{{ s.phone_video_url }}" muted loop playsinline preload="none"></video>
@@ -186,6 +188,13 @@
       "type": "url",
       "id": "phone_video_url",
       "label": "Phone — or video URL (MP4)"
+    },
+    {
+      "type": "checkbox",
+      "id": "phone_demo",
+      "label": "Phone — bundled app demo video",
+      "default": false,
+      "info": "Plays the edited Toothfairy AI demo instead of the video or screen above."
     },
     {
       "type": "header",
