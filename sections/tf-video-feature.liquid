@@ -22,6 +22,9 @@
   <div class="tf-video__stage">
     <div class="tf-video__glow"></div>
     <div class="tf-device tf-device--video"><div class="tf-screen">
+      {%- if s.demo -%}
+      <div class="tf-video__media tf-video__media--demo"><video src="{{ 'toothfairy-ai-preview.mp4' | asset_url }}" poster="{{ 'toothfairy-ai-preview-poster.jpg' | asset_url }}" width="640" height="1384" muted loop playsinline preload="none" aria-label="Toothfairy AI app demo: selfie, style, AI result and smile video"></video></div>
+      {%- else -%}
       <div class="tf-video__status"><span class="tf-device__island"></span></div>
       <div class="tf-video__media">
       {%- if s.video != blank -%}
@@ -32,6 +35,7 @@
         <div class="tf-video__empty">Add a video in the theme editor</div>
       {%- endif -%}
       </div>
+      {%- endif -%}
     </div></div>
   </div>
 </div>
@@ -87,6 +91,13 @@
     {
       "type": "header",
       "content": "Video"
+    },
+    {
+      "type": "checkbox",
+      "id": "demo",
+      "label": "Phone — bundled app demo video",
+      "default": false,
+      "info": "Plays the edited Toothfairy AI demo (it has its own iPhone status bar). Turn off to use the video below."
     },
     {
       "type": "video",

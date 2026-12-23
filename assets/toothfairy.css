@@ -533,6 +533,7 @@ html.tf-menu-open { overflow: hidden; }
 .tf-device--video .tf-screen { height: auto; background: #fff; }
 .tf-video__status { height: calc(44 * var(--u)); background: #fff; }
 .tf-video__media { position: relative; aspect-ratio: 9 / 16; background: #fff; }
+.tf-video__media--demo { aspect-ratio: 640 / 1384; }
 .tf-video__empty {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center;
   background: repeating-linear-gradient(135deg, #2a2326 0 16px, #332b2f 16px 32px); font-size: 13px; line-height: 1.6; color: var(--tf-pink-tint);
